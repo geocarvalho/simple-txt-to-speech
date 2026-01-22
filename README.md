@@ -36,7 +36,7 @@ pip install edge-tts
 
 Convert a text file using default settings:
 ```bash
-python reader.py
+python bin/reader.py
 ```
 
 This will:
@@ -47,43 +47,43 @@ This will:
 ### Specify Input and Output Files
 
 ```bash
-python reader.py -i input.txt -o output.mp3
+python bin/reader.py -i input.txt -o output.mp3
 ```
 
 ### Use a Different Voice
 
 ```bash
-python reader.py -i input.txt -v en-US-AriaNeural
+python bin/reader.py -i input.txt -v en-US-AriaNeural
 ```
 
 ### Adjust Speech Rate
 
 Make speech 20% faster:
 ```bash
-python reader.py -i input.txt -r 20
+python bin/reader.py -i input.txt -r 20
 ```
 
 Make speech 10% slower:
 ```bash
-python reader.py -i input.txt -r -10
+python bin/reader.py -i input.txt -r -10
 ```
 
 ### List Available Voices
 
 List all available voices:
 ```bash
-python reader.py --list-voices
+python bin/reader.py --list-voices
 ```
 
 Filter voices by locale:
 ```bash
-python reader.py --list-voices --locale en-US
+python bin/reader.py --list-voices --locale en-US
 ```
 
 ### Disable Progress Bar
 
 ```bash
-python reader.py --no-progress
+python bin/reader.py --no-progress
 ```
 
 ## Command-Line Options
@@ -102,22 +102,22 @@ python reader.py --no-progress
 
 ### Example 1: Quick conversion with defaults
 ```bash
-python reader.py
+python bin/reader.py
 ```
 
 ### Example 2: Custom input/output with faster speech
 ```bash
-python reader.py -i mytext.txt -o audio.mp3 -r 25
+python bin/reader.py -i mytext.txt -o audio.mp3 -r 25
 ```
 
 ### Example 3: Use a female voice with slower speech
 ```bash
-python reader.py -i document.txt -v en-US-AriaNeural -r -15
+python bin/reader.py -i document.txt -v en-US-AriaNeural -r -15
 ```
 
 ### Example 4: Find voices for a specific language
 ```bash
-python reader.py --list-voices --locale pt-BR
+python bin/reader.py --list-voices --locale pt-BR
 ```
 
 ## Output
@@ -140,8 +140,8 @@ Starting conversion...
 
 Microsoft Edge TTS provides a wide variety of neural voices in multiple languages. To find the perfect voice for your needs:
 
-1. List all voices: `python reader.py --list-voices`
-2. Filter by locale: `python reader.py --list-voices --locale en-US`
+1. List all voices: `python bin/reader.py --list-voices`
+2. Filter by locale: `python bin/reader.py --list-voices --locale en-US`
 3. Use the `ShortName` from the output with the `-v` option
 
 Popular voice examples:
@@ -155,11 +155,14 @@ Popular voice examples:
 
 ```
 simple-txt-to-speech/
-├── reader.py          # Main script
+├── bin/
+│   └── reader.py      # Text-to-Speech converter script
 ├── test/
 │   └── text.txt       # Default input file
-├── result/
-│   └── result.mp3     # Default output file
+├── result/            # Output directory (ignored by git)
+│   └── *.mp3          # Generated audio files
+├── .gitignore         # Git ignore rules
+├── LICENSE            # License file
 └── README.md          # This file
 ```
 
